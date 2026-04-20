@@ -1,0 +1,270 @@
+/* ===========================
+   GLOBAL STYLES & VARIABLES
+=========================== */
+:root {
+    --primary: #2a4dff;
+    --dark: #111;
+    --gray: #666;
+    --light-gray: #f4f4f4;
+    --white: #fff;
+
+    --max-width: 1100px;
+    --font-main: "Segoe UI", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: auto;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ===========================
+           HEADER
+=========================== */
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav li a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav li a:hover {
+    color: var(--primary);
+}
+
+/* ===========================
+            HERO
+=========================== */
+
+.hero {
+    background: url("images/city.jpg") center/cover no-repeat;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 550px;
+    margin-left: 5%;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+/* ===========================
+       PROPERTY LISTING
+=========================== */
+
+.properties {
+    margin: 60px auto;
+}
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+}
+
+.property-card {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.property-card h3 {
+    margin-top: 12px;
+    font-size: 1.4rem;
+    color: var(--primary);
+}
+
+.property-card p {
+    color: var(--gray);
+}
+
+/* ===========================
+           ABOUT
+=========================== */
+
+.about {
+    margin: 60px auto;
+    font-size: 1.1rem;
+    color: var(--gray);
+    max-width: 800px;
+    text-align: center;
+}
+
+/* ===========================
+          CONTACT FORM
+=========================== */
+
+.contact {
+    background: var(--light-gray);
+    padding: 60px 0;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: none;
+}
+
+.contact-form button {
+    width: 160px;
+    margin-top: 10px;
+}
+
+/* ===========================
+            FOOTER
+=========================== */
+
+.footer {
+    background: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+/* ===========================
+         RESPONSIVENESS
+=========================== */
+
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+    .nav {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .header .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero {
+        height: 65vh;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+}
+/* Fade animation */
+.section-title,
+.property-card,
+.about,
+.contact-form {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
